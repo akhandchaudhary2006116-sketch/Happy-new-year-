@@ -235,7 +235,7 @@ export function SlideMemories({ onNextSlide, onLightboxChange }: SlideMemoriesPr
           </div>
         </motion.div>
 
-        {/* 25 Polaroid Scrapbook Frames */}
+        {/* 27 Polaroid Scrapbook Frames */}
         <div className="grid grid-cols-2 gap-3.5 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           {MEMORY_SLOTS.map((slot, index) => {
             const src = getSlotSrc(slot);

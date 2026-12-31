@@ -42,7 +42,7 @@ export const SLIDE_2_COPY = {
 
 export const SLIDE_3_COPY = {
   heading: 'Our Little World ♡',
-  subtitle: '25 little pieces of happiness, countless beautiful memories.',
+  subtitle: '27 little pieces of happiness, countless beautiful memories.',
   closing: 'Every picture has a story, and every story has you in it. 💗',
   cta: 'One Last Surprise 🎁',
 };

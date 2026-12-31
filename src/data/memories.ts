@@ -1,5 +1,5 @@
 /**
- * 25 Independent Memory Photo Slots (Photo 01 – Photo 25)
+ * 27 Independent Memory Photo Slots (Photo 01 – Photo 27)
  *
  * HOW TO REPLACE WITH YOUR OWN PHOTOS:
  * 1. Put your photos inside `/src/assets/memories/`
@@ -48,4 +48,6 @@ export const MEMORY_SLOTS: MemorySlot[] = [
   { id: 'photo-23', number: '23', label: 'Photo 23', src: '/src/assets/memories/9f92d95d-8862-47e3-b9eb-80cf36ef04e8_Original.jpeg', caption: 'One of my all-time favourites', tiltDeg: -1.9, floatEnabled: false, floatDelay: 0.9, accent: 'lavender' },
   { id: 'photo-24', number: '24', label: 'Photo 24', src: '/src/assets/memories/9C12A41B-2C07-4DB9-9768-7D9329B84587_Original.jpeg', caption: 'Always better together', tiltDeg: 1.5, floatEnabled: true, floatDelay: 1.5, accent: 'gold' },
   { id: 'photo-25', number: '25', label: 'Photo 25', src: '/src/assets/memories/89F5516E-C34B-4816-8ED3-7CFB353FEFD6_Original.jpeg', caption: 'Forever starting again with you', tiltDeg: -1.3, floatEnabled: false, floatDelay: 0.6, accent: 'rose' },
+  { id: 'photo-26', number: '26', label: 'Photo 26', src: '/src/assets/memories/FEDE141E-E43E-43D1-B8F5-AD435B70A432_Original.jpeg', caption: 'A new memory waiting for us', tiltDeg: 1.6, floatEnabled: true, floatDelay: 1.0, accent: 'gold' },
+  { id: 'photo-27', number: '27', label: 'Photo 27', src: '/src/assets/memories/CBED682E-04BF-4227-BC2A-F16118CABE3C_Original.jpeg', caption: 'Saved for our next favourite moment', tiltDeg: -1.5, floatEnabled: false, floatDelay: 0.4, accent: 'lavender' },
 ];

@@ -13,10 +13,10 @@ begin
 end;
 $$;
 
--- 2. Memories table (stores all 25 memory slots & optional Supabase Storage overrides)
+-- 2. Memories table (stores all 27 memory slots & optional Supabase Storage overrides)
 create table if not exists public.memories (
-  id text primary key check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-5])$'),
-  slot_number integer not null unique check (slot_number between 1 and 25),
+  id text primary key check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-7])$'),
+  slot_number integer not null unique check (slot_number between 1 and 27),
   label text not null check (char_length(label) between 1 and 40),
   caption text not null default '' check (char_length(caption) <= 160),
   image_url text check (
@@ -57,13 +57,13 @@ create policy "memories_select_public"
 drop policy if exists "memories_insert_valid" on public.memories;
 create policy "memories_insert_valid"
   on public.memories for insert to anon, authenticated
-  with check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-5])$');
+  with check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-7])$');
 
 drop policy if exists "memories_update_valid" on public.memories;
 create policy "memories_update_valid"
   on public.memories for update to anon, authenticated
   using (true)
-  with check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-5])$');
+  with check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-7])$');
 
 drop policy if exists "surprise_events_insert_valid" on public.surprise_events;
 create policy "surprise_events_insert_valid"
@@ -106,8 +106,17 @@ drop policy if exists "memories_storage_delete_images" on storage.objects;
 create policy "memories_storage_delete_images"
   on storage.objects for delete to anon, authenticated using (bucket_id = 'memories');
 
--- 6. Sync all 25 memory slots
-delete from public.memories where slot_number > 25;
+-- 6. Ensure check constraints allow 27 slots if upgrading from an earlier run
+alter table public.memories drop constraint if exists memories_id_check;
+alter table public.memories
+  add constraint memories_id_check check (id ~ '^photo-(0[1-9]|1[0-9]|2[0-7])$');
+
+alter table public.memories drop constraint if exists memories_slot_number_check;
+alter table public.memories
+  add constraint memories_slot_number_check check (slot_number between 1 and 27);
+
+-- 7. Sync all 27 memory slots
+delete from public.memories where slot_number > 27;
 
 insert into public.memories (id, slot_number, label, caption, image_url, tilt_deg, float_enabled, float_delay, accent)
 values
@@ -135,7 +144,9 @@ values
   ('photo-22', 22, 'Photo 22', 'Another reason I adore you', '/src/assets/memories/FullSizeRender_Original.jpeg', -1.40, true, 1.40, 'rose'),
   ('photo-23', 23, 'Photo 23', 'One of my all-time favourites', '/src/assets/memories/9f92d95d-8862-47e3-b9eb-80cf36ef04e8_Original.jpeg', -1.90, false, 0.90, 'lavender'),
   ('photo-24', 24, 'Photo 24', 'Always better together', '/src/assets/memories/9C12A41B-2C07-4DB9-9768-7D9329B84587_Original.jpeg', 1.50, true, 1.50, 'gold'),
-  ('photo-25', 25, 'Photo 25', 'Forever starting again with you', '/src/assets/memories/89F5516E-C34B-4816-8ED3-7CFB353FEFD6_Original.jpeg', -1.30, false, 0.60, 'rose')
+  ('photo-25', 25, 'Photo 25', 'Forever starting again with you', '/src/assets/memories/89F5516E-C34B-4816-8ED3-7CFB353FEFD6_Original.jpeg', -1.30, false, 0.60, 'rose'),
+  ('photo-26', 26, 'Photo 26', 'A new memory waiting for us', '/src/assets/memories/FEDE141E-E43E-43D1-B8F5-AD435B70A432_Original.jpeg', 1.60, true, 1.00, 'gold'),
+  ('photo-27', 27, 'Photo 27', 'Saved for our next favourite moment', '/src/assets/memories/CBED682E-04BF-4227-BC2A-F16118CABE3C_Original.jpeg', -1.50, false, 0.40, 'lavender')
 on conflict (id) do update
 set
   slot_number = excluded.slot_number,
