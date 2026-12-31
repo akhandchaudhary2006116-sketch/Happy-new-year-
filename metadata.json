@@ -1,0 +1,6 @@
+{
+  "name": "Happy New Year, Nehuu",
+  "description": "A romantic winter wonderland New Year surprise experience created with love for Nehuu, featuring a greeting, an interactive love letter, 16 memory frames, and a surprise gift reveal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
